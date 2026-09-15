@@ -9,6 +9,7 @@
 
  namespace MediaWiki\Extension\DataMaps\Content\JsonSchemaEx;
 
+use JsonSchema\ConstraintError;
 use JsonSchema\Constraints\UndefinedConstraint;
 use JsonSchema\Entity\JsonPointer;
 use JsonSchema\Exception\ValidationException;
@@ -42,7 +43,7 @@ class UndefinedConstraintEx extends UndefinedConstraint {
                 $isValid = $isValid && ( count( $this->getErrors() ) == count( $initErrors ) );
             }
             if ( !$isValid ) {
-                $this->addError( $path, 'Failed to match all schemas', 'allOf' );
+                $this->addError( ConstraintError::ALL_OF(), $path );
             }
         }
 
@@ -72,7 +73,7 @@ class UndefinedConstraintEx extends UndefinedConstraint {
             }
             if ( !$isValid ) {
                 // PATCH: Contextualise any errors
-                $this->addError( $path, 'Failed to match at least one schema', 'anyOf', [ 'matchErrors' => $errorContext ] );
+                $this->addError( ConstraintError::ANY_OF(), $path, [ 'matchErrors' => $errorContext ] );
                 // END PATCH
             } else {
                 $this->errors = $startErrors;
@@ -98,7 +99,7 @@ class UndefinedConstraintEx extends UndefinedConstraint {
                 }
             }
             if ( $matchedSchemas !== 1 ) {
-                $this->addError( $path, 'Failed to match exactly one schema', 'oneOf', [ 'matchErrors' => $allErrors ] );
+                $this->addError( ConstraintError::ONE_OF(), $path, [ 'matchErrors' => $allErrors ] );
             } else {
                 $this->errors = $startErrors;
             }

@@ -60,7 +60,7 @@ module.exports = Leaflet.Handler.extend( {
         // * datamap-interact-scroll
         // * datamap-interact-scroll-mac
         // * datamap-interact-touch
-        this._pane.innerText = mw.msg( `datamap-interact-${reason}${Leaflet.Browser.mac && reason === 'scroll' ? '-mac' : ''}` );
+        this._pane.innerText = mw.msg( `datamap-interact-${ reason }${ Leaflet.Browser.mac && reason === 'scroll' ? '-mac' : '' }` );
         this._pane.dataset.active = true;
 
         if ( this._isRejectingInteraction ) {
@@ -160,7 +160,7 @@ module.exports = Leaflet.Handler.extend( {
             return;
         }
 
-        if ( e.target.closest( `[ ${this.BYPASS_ATTRIBUTE_NAME}="true" ]` ) ) {
+        if ( e.target.closest( `[ ${ this.BYPASS_ATTRIBUTE_NAME }="true" ]` ) ) {
             return;
         }
 

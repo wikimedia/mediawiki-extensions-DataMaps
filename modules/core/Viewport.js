@@ -210,7 +210,7 @@ class Viewport extends EventEmitter {
 
         // If zoom is locked, disable all zoom controls
         if ( mapConfig.zoom.lock ) {
-            mapConfig.leafletSettings = $.extend( {
+            mapConfig.leafletSettings = Object.assign( {
                 boxZoom: false,
                 doubleClickZoom: false,
                 scrollWheelZoom: false,
@@ -437,7 +437,7 @@ class Viewport extends EventEmitter {
      */
     resolveControlAnchor( anchor ) {
         return /** @type {HTMLElement} */ ( Util.getNonNull( this._containerElement.querySelector(
-            `.leaflet-control-container ${anchor}` ) ) );
+            `.leaflet-control-container ${ anchor }` ) ) );
     }
 
 

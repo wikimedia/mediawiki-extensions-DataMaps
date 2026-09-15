@@ -2,6 +2,7 @@ const
     {
         DataMap,
         Util,
+        // eslint-disable-next-line no-unused-vars
         Controls
     } = require( 'ext.datamaps.core' ),
     Leaflet = require( 'ext.datamaps.leaflet' ),

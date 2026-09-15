@@ -36,7 +36,7 @@ class Background extends EventEmitter {
          *
          * @type {string}
          */
-        this.categoryId = config.layer || `${index}`;
+        this.categoryId = config.layer || `${ index }`;
 
         /**
          * Image bounds.
@@ -155,7 +155,7 @@ class Background extends EventEmitter {
 
         const map = tiles.reduce( ( finalMap, tile ) => {
             const [ y, x ] = tile.position;
-            finalMap[ `${y},${x}` ] = tile.image;
+            finalMap[ `${ y },${ x }` ] = tile.image;
 
             // Update boundary tracking
             minX = Math.min( x, minX );
@@ -192,7 +192,7 @@ class Background extends EventEmitter {
                 y = maxY + y;
             }
 
-            const matchedImage = imageLut[ `${y},${coords.x}` ];
+            const matchedImage = imageLut[ `${ y },${ coords.x }` ];
             if ( matchedImage ) {
                 return matchedImage;
             }

@@ -5,6 +5,7 @@ module.exports = function () {
     if ( mw.config.get( 'wgArticleId' ) === 0 && mw.config.get( 'wgPageContentModel' ) === 'datamap' ) {
         const windowManager = new OO.ui.WindowManager();
         windowManager.on( 'closing', ( _, closed ) => {
+            // eslint-disable-next-line no-jquery/no-done-fail
             closed.done( () => {
                 windowManager.destroy();
             } );

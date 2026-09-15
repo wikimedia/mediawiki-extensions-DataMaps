@@ -165,9 +165,9 @@ module.exports = class MarkerLayerManager {
         // Compare against the property mask: if (and only if) there's a sub-layer with a differing value, return invisible
         for ( const property in this._includeMaskPr ) {
             // Check if this property is specified in the layers list
-            if ( layers.some( name => name.indexOf( property + ':' ) >= 0 ) ) {
+            if ( layers.some( name => name.includes( property + ':' ) ) ) {
                 // Check if the value is matched
-                if ( layers.indexOf( `${property}:${this._includeMaskPr[ property ]}` ) < 0 ) {
+                if ( !layers.includes( `${ property }:${ this._includeMaskPr[ property ] }` ) ) {
                     return false;
                 }
             }
@@ -328,7 +328,7 @@ module.exports = class MarkerLayerManager {
 
         // Clean up other layer lists
         for ( const other of toPurge ) {
-            this.byLayer[ other ] = this.byLayer[ other ].filter( x => x.attachedLayers.indexOf( other ) >= 0 );
+            this.byLayer[ other ] = this.byLayer[ other ].filter( x => x.attachedLayers.includes( other ) );
         }
     }
 
