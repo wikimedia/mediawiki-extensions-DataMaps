@@ -174,7 +174,7 @@ LegendTabber.Tab = class Tab {
          *
          * @type {HTMLElement}
          */
-        // eslint-disable-next-line mediawiki/class-doc
+
         this.contentElement = Util.createDomElement( 'div', {
             classes: cssClasses
         } );

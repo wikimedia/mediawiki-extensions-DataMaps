@@ -1,4 +1,4 @@
-/* eslint-disable compat/compat */
+
 /** @typedef {import( './DataMap.js' )} DataMap */
 
 
@@ -22,12 +22,14 @@ module.exports = class MarkerStreamingManager {
      * @return {JQuery.Promise<Record<string, any>>}
      */
     callApiUnreliable( options ) {
-        return this.mwApi.get( $.extend( {
+        return this.mwApi.get( Object.assign( {
             action: 'queryDataMap',
-            uselang: mw.config.get('wgPageContentLanguage'),
+            uselang: mw.config.get( 'wgPageContentLanguage' )
         }, options ) ).then(
             data => data.error ? Promise.reject( data.error ) : Promise.resolve( data ),
-            reason => Promise.reject( reason )
+            reason => {
+                throw reason;
+            }
         );
     }
 
@@ -44,22 +46,21 @@ module.exports = class MarkerStreamingManager {
     callApiReliable( options, retries, waitTime ) {
         const safeRetries = retries || retries === 0 ? retries : 2,
             safeWaitTime = waitTime || 60;
-        return new Promise( ( resolve, reject ) => {
-            // eslint-disable-next-line no-promise-executor-return
-            return this.callApiUnreliable( options )
-                .then( resolve )
-                .catch( reason => {
-                    if ( safeRetries > 0 ) {
-                        // eslint-disable-next-line no-promise-executor-return
-                        return new Promise( r => setTimeout( r, safeWaitTime ) * 2 )
-                            .then( this.callApiReliable.bind( this, options, safeRetries - 1,
-                                safeWaitTime * 2 ) )
-                            .then( resolve )
-                            .catch( reject );
-                    }
-                    return reject( reason );
-                } );
-        } );
+        // eslint-disable-next-line no-promise-executor-return
+        return new Promise( ( resolve, reject ) => this.callApiUnreliable( options )
+            .then( resolve )
+            .catch( reason => {
+                if ( safeRetries > 0 ) {
+                    // eslint-disable-next-line no-promise-executor-return
+                    return new Promise( r => setTimeout( r, safeWaitTime ) * 2 )
+                        .then( this.callApiReliable.bind( this, options, safeRetries - 1,
+                            safeWaitTime * 2 ) )
+                        .then( resolve )
+                        .catch( reject );
+                }
+                return reject( reason );
+            } )
+        );
     }
 
 

@@ -188,8 +188,7 @@ class DataMap extends EventEmitter {
         // Set up internal event handlers
         this.on( 'linkedEvent', this._onLinkedEventReceived, this );
         this.on( 'legendManager', this._initialiseFiltersPanel, this );
-        if ( !this.checkFeatureFlag( MapFlags.VisualEditor ) && Object.values( this.config.groups ).some( x =>
-            Util.Groups.getCollectibleType( x ) ) ) {
+        if ( !this.checkFeatureFlag( MapFlags.VisualEditor ) && Object.values( this.config.groups ).some( x => Util.Groups.getCollectibleType( x ) ) ) {
             this.on( 'legendManager', this._initialiseCollectiblesPanel, this );
         }
 
@@ -309,7 +308,7 @@ class DataMap extends EventEmitter {
         const handler = /** @type {DataMaps.EventHandling.MapListenerSignatures['markerReady']} */ ( leafletMarker => {
             const mId = Util.getMarkerId( leafletMarker );
             // Check both exact match and match with an `M` prefix for legacy pre-v0.16 link support
-            if ( mId === idToOpen || `M${mId}` === idToOpen ) {
+            if ( mId === idToOpen || `M${ mId }` === idToOpen ) {
                 this.navigateToMarker( leafletMarker, {
                     centreOver: true,
                     skipAnimations: true,
@@ -330,7 +329,7 @@ class DataMap extends EventEmitter {
      * @return {boolean} Whether a layer is used.
      */
     isLayerUsed( name ) {
-        return this.config.layerIds.indexOf( name ) >= 0;
+        return this.config.layerIds.includes( name );
     }
 
 
@@ -339,7 +338,7 @@ class DataMap extends EventEmitter {
      * @return {boolean}
      */
     isLayerFilteredOut( name ) {
-        return this.dataSetFilters && this.dataSetFilters.indexOf( name ) < 0 || false;
+        return this.dataSetFilters && !this.dataSetFilters.includes( name ) || false;
     }
 
 
@@ -761,7 +760,7 @@ class DataMap extends EventEmitter {
 
     /**
      * @private
-     * @fires markerFilteringPanel
+     * @fires MarkerFilteringPanel
      */
     _initialiseFiltersPanel() {
         // Determine if we'll need a layer dropdown

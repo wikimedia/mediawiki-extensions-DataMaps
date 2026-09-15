@@ -247,7 +247,7 @@ CreationDialog.prototype.fetchImageInfo = function () {
         prop: 'imageinfo',
         iiprop: 'size|url|mime'
     } ).then( data => {
-        // eslint-disable-next-line compat/compat
+
         const pageInfo = Object.values( data.query.pages )[ 0 ];
         if ( !pageInfo.imageinfo ) {
             return;
@@ -259,13 +259,13 @@ CreationDialog.prototype.fetchImageInfo = function () {
             mw.msg( 'datamap-vec-note-image-size', imageInfo.width, imageInfo.height )
         ] );
 
-        if ( CreationDialog.static.GOOD_MIME_TYPES.indexOf( imageInfo.mime ) < 0 ) {
+        if ( !CreationDialog.static.GOOD_MIME_TYPES.includes( imageInfo.mime ) ) {
             this.imageField.setErrors( [
                 mw.msg( 'datamap-vec-error-bad-file-type', imageInfo.mime )
             ] );
         }
 
-        if ( CreationDialog.static.POOR_MIME_TYPES.indexOf( imageInfo.mime ) >= 0 ) {
+        if ( CreationDialog.static.POOR_MIME_TYPES.includes( imageInfo.mime ) ) {
             this.imageField.setWarnings( [
                 mw.msg( 'datamap-vec-error-poor-file-type', imageInfo.mime )
             ] );
@@ -286,7 +286,7 @@ CreationDialog.prototype.updateButtonState = function () {
 
 
 CreationDialog.prototype.updateCrs = function () {
-    this.crsCustomPanel.toggle( this.crsSelector.getValue() === `${CrsType.Custom}` );
+    this.crsCustomPanel.toggle( this.crsSelector.getValue() === `${ CrsType.Custom }` );
     this.updateSize();
     switch ( parseInt( this.crsSelector.getValue() ) ) {
         case CrsType.Percent:
@@ -319,7 +319,7 @@ CreationDialog.prototype.updatePrefillValue = function () {
 
     /** @type {any} */
     const out = {
-        $schema: new mw.Uri( `${mw.config.get( 'wgExtensionAssetsPath' )}/DataMaps/schemas/${PREFERRED_SCHEMA_VERSION}.json` )
+        $schema: new mw.Uri( `${ mw.config.get( 'wgExtensionAssetsPath' ) }/DataMaps/schemas/${ PREFERRED_SCHEMA_VERSION }.json` )
             .toString(),
         crs: {
             topLeft: [ 0, 0 ],
@@ -330,7 +330,7 @@ CreationDialog.prototype.updatePrefillValue = function () {
         settings: {}
     };
 
-    if ( this.originSelector.getValue() === `${Enums.CRSOrigin.BottomLeft}` ) {
+    if ( this.originSelector.getValue() === `${ Enums.CRSOrigin.BottomLeft }` ) {
         [ out.crs.topLeft, out.crs.bottomRight ] = [ out.crs.bottomRight, out.crs.topLeft ];
     }
 

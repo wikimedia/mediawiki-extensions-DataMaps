@@ -129,7 +129,6 @@ module.exports = class EventEmitter {
     }
 
 
-    /* eslint-disable jsdoc/no-undefined-types */
     /**
      * @template {Extract<keyof Signatures, string>} EventId
      * @param {EventId} event
@@ -141,5 +140,5 @@ module.exports = class EventEmitter {
             target[ fireMethod ]( event, ...params );
         }, this );
     }
-    /* eslint-enable jsdoc/no-undefined-types */
+
 };

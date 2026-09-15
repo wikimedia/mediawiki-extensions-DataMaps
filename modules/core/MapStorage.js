@@ -24,7 +24,7 @@ class MapStorage {
          *
          * @type {string}
          */
-        this.id = `${storageId || this.map.id}`;
+        this.id = `${ storageId || this.map.id }`;
         /**
          * Whether browser's local storage holds a saved schema version for this interface's data.
          *
@@ -75,7 +75,7 @@ class MapStorage {
      * @return {any}
      */
     _get( name, namespace ) {
-        return localStorage.getItem( `${namespace || MapStorage.NAMESPACE}.${this.id}:${name}` );
+        return localStorage.getItem( `${ namespace || MapStorage.NAMESPACE }.${ this.id }:${ name }` );
     }
 
 
@@ -88,7 +88,7 @@ class MapStorage {
      * @return {boolean}
      */
     _has( name, namespace ) {
-        return Object.prototype.hasOwnProperty.call( localStorage, `${namespace || MapStorage.NAMESPACE}.${this.id}:${name}` );
+        return Object.prototype.hasOwnProperty.call( localStorage, `${ namespace || MapStorage.NAMESPACE }.${ this.id }:${ name }` );
     }
 
 
@@ -101,7 +101,7 @@ class MapStorage {
      */
     _remove( name, namespace ) {
         if ( this.isWritable ) {
-            localStorage.removeItem( `${namespace || MapStorage.NAMESPACE}.${this.id}:${name}` );
+            localStorage.removeItem( `${ namespace || MapStorage.NAMESPACE }.${ this.id }:${ name }` );
         }
     }
 
@@ -117,7 +117,7 @@ class MapStorage {
     _set( name, data, namespace ) {
         if ( this.isWritable ) {
             this._initialiseVersioning();
-            localStorage.setItem( `${namespace || MapStorage.NAMESPACE}.${this.id}:${name}`, data );
+            localStorage.setItem( `${ namespace || MapStorage.NAMESPACE }.${ this.id }:${ name }`, data );
         }
     }
 
@@ -193,9 +193,9 @@ class MapStorage {
      */
     _migrate() {
         // v0.16.0 had a bugged namespace transition, recover from the `null` sub-namespace
-        if ( this._has( 'schemaVersion', `${MapStorage.GENERIC_NAMESPACE}:null` ) ) {
+        if ( this._has( 'schemaVersion', `${ MapStorage.GENERIC_NAMESPACE }:null` ) ) {
             for ( const prop of [ 'schemaVersion', '*' ] ) {
-                this._rename( prop, null, `${MapStorage.GENERIC_NAMESPACE}:null` );
+                this._rename( prop, null, `${ MapStorage.GENERIC_NAMESPACE }:null` );
             }
         }
 
@@ -306,9 +306,8 @@ class MapStorage {
                 data.dismissed = data.dismissed.map( x => 'M:' + x );
             case 20221115:
                 // Rid of extra M(arker) prefix in generated markers
-                data.dismissed = data.dismissed.map( x =>
-                    ( x.slice( 0, 3 ) === 'M:M' && this._parseGeneratedMarkerId( x.slice( 3 ) ) !== null ) ? `M:${x.slice( 3 )}`
-                        : x );
+                data.dismissed = data.dismissed.map( x => ( x.slice( 0, 3 ) === 'M:M' && this._parseGeneratedMarkerId( x.slice( 3 ) ) !== null ) ? `M:${ x.slice( 3 ) }`
+                    : x );
         }
         /* eslint-enable no-fallthrough */
 
@@ -328,7 +327,7 @@ class MapStorage {
         if ( this.data.dismissed.length === 0 ) {
             return false;
         }
-        return this.data.dismissed.indexOf( ( isGroup ? 'G:' : 'M:' ) + uid ) >= 0;
+        return this.data.dismissed.includes( ( isGroup ? 'G:' : 'M:' ) + uid );
     }
 
 
@@ -391,7 +390,7 @@ MapStorage.GENERIC_NAMESPACE = 'ext.datamaps';
  * @constant
  * @type {string}
  */
-MapStorage.NAMESPACE = `${MapStorage.GENERIC_NAMESPACE}:${mw.config.get( 'wgWikiID' )}`;
+MapStorage.NAMESPACE = `${ MapStorage.GENERIC_NAMESPACE }:${ mw.config.get( 'wgWikiID' ) }`;
 /**
  * Key prefix from before 20221115.
  *

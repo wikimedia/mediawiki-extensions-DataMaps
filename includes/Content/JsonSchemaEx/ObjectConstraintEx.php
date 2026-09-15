@@ -1,6 +1,7 @@
 <?php
 namespace MediaWiki\Extension\DataMaps\Content\JsonSchemaEx;
 
+use JsonSchema\ConstraintError;
 use JsonSchema\Constraints\ObjectConstraint;
 use JsonSchema\Constraints\UndefinedConstraint;
 use JsonSchema\Entity\JsonPointer;
@@ -26,11 +27,10 @@ class ObjectConstraintEx extends ObjectConstraint {
             if ( !in_array( $i, $matches ) && $additionalProp === false && $this->inlineSchemaProperty !== $i && !$definition ) {
                 // PATCH: Added `property` field to the error
                 $this->addError(
+                    ConstraintError::ADDITIONAL_PROPERTIES(),
                     $path,
-                    "The property $i is not defined and the definition does not allow additional properties",
-                    'additionalProp',
                     [
-                        'apProperty' => $i,
+                        'property' => $i,
                     ]
                 );
             }
@@ -47,8 +47,10 @@ class ObjectConstraintEx extends ObjectConstraint {
             // property requires presence of another
             $require = $this->getProperty( $definition, 'requires' );
             if ( $require && !$this->getProperty( $element, $require ) ) {
-                $this->addError( $path, 'The presence of the property ' . $i . ' requires that ' . $require . ' also be present',
-                    'requires' );
+                $this->addError( ConstraintError::REQUIRES(), $path, [
+                    'property' => $i,
+                    'requiredProperty' => $require
+                ] );
             }
 
             $property = $this->getProperty( $element, $i, $this->factory->createInstanceFor( 'undefined' ) );

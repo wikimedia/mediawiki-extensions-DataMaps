@@ -40,7 +40,7 @@ class CollectiblesPanel extends LegendTabber.Tab {
         } );
 
         // Initialise marker group views
-        // eslint-disable-next-line es-x/no-object-entries
+
         this.includeGroups( Object.entries( this.map.config.groups ).filter( x => Util.Groups.getCollectibleType( x[ 1 ] ) )
             .map( x => x[ 0 ] ) );
 
@@ -121,7 +121,7 @@ class CollectiblesPanel extends LegendTabber.Tab {
             if ( markers && filterEntry ) {
                 const count = markers.filter( x => x.options.dismissed ).length,
                     mode = Util.Groups.getCollectibleType( this.map.config.groups[ groupId ] );
-                filterEntry.setBadge( ( mode === MarkerGroupFlags.Collectible_Individual ? `${count} / ${markers.length}` : '' )
+                filterEntry.setBadge( ( mode === MarkerGroupFlags.Collectible_Individual ? `${ count } / ${ markers.length }` : '' )
                     + ( count > 0 && count === markers.length ? ' ✓' : '' ) );
             }
         }
@@ -384,7 +384,7 @@ CollectiblesPanel.Row = class Row {
                 appendTo: this.labelTextElement
             } );
         }
-        this.indexElement.innerText = ` #${index}`;
+        this.indexElement.innerText = ` #${ index }`;
     }
 };
 

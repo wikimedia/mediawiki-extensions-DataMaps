@@ -236,13 +236,13 @@ class MapContentValidator {
             }
 
             // Pick a message and provide any additional parameters
-            $msg = self::ERROR_MESSAGE_MAP[$error['constraint']] ?? self::UNKNOWN_ERROR_MESSAGE;
+            $msg = self::ERROR_MESSAGE_MAP[$error['constraint']['name']] ?? self::UNKNOWN_ERROR_MESSAGE;
             $params = [
                 $error['pointer'],
             ];
             switch ( $error['constraint'] ) {
                 case 'additionalProp':
-                    $params[0] .= '/' . $error['apProperty'];
+                    $params[0] .= '/' . $error['property'];
                     break;
                 case 'minLength':
                     $params[] = $error['minLength'];

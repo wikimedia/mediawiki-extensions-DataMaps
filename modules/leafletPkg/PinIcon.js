@@ -21,8 +21,8 @@ module.exports = Leaflet.DivIcon.extend( {
         if ( oldIcon && oldIcon.tagName === 'SVG' ) {
             Util.applyPinIconAttributes( root.children[ 0 ], options );
         }
-        root.style.width = `${this.options.iconSize[ 0 ].x}px`;
-        root.style.height = `${this.options.iconSize[ 1 ].y}px`;
+        root.style.width = `${ this.options.iconSize[ 0 ].x }px`;
+        root.style.height = `${ this.options.iconSize[ 1 ].y }px`;
         return root;
     }
 } );

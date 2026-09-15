@@ -4,7 +4,7 @@ This is free software licensed under the GNU General Public License. Please see 
 details, including the full text and terms of the license.
 
 ## This repo is a fork
-This repository is forked from [wiki.gg's version](https://github.com/wiki-gg-oss/mediawiki-extensions-DataMaps) due to its incompatibility with MediaWiki 1.45.
+This repository is forked from [wiki.gg's version](https://github.com/wiki-gg-oss/mediawiki-extensions-DataMaps) due to its incompatibility with modern MediaWiki versions.
 
 ## Overview
 An extension for displaying interactive maps in articles with no external services. All data is kept and served from the wiki and
@@ -21,7 +21,7 @@ If your wiki is hosted on [Miraheze](https://meta.miraheze.org), simply enable i
 Check the [MediaWiki.org page](https://www.mediawiki.org/wiki/Extension:DataMaps) otherwise.
 
 ### MediaWiki support schedule
-This extension's development tracks [Miraheze](https://meta.miraheze.org)'s platform - currently MediaWiki **1.45**.
+This extension uses release branches.
 
 ## Documentation
 * Creating a map (planned)
