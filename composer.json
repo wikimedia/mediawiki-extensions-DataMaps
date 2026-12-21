@@ -10,7 +10,7 @@
 	"authors": [
 		{
 			"name": "alex4401",
-            "email": "rylatgl@gmail.com"
+			"email": "rylatgl@gmail.com"
 		}
 	],
 	"require-dev": {
@@ -36,6 +36,9 @@
 	"config": {
 		"allow-plugins": {
 			"dealerdirect/phpcodesniffer-composer-installer": true
+		},
+		"audit": {
+			"block-insecure": false
 		}
 	}
 }
